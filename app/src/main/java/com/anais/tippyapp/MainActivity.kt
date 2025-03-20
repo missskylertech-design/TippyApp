@@ -31,11 +31,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        tvTipDescription = findViewById(R.id.tvTipDescription)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
+
+        tvTipDescription = findViewById(R.id.tvTipDescription)
 
         binding.seekBarTip.progress = INITIAL_TIP_PERCENT
         binding.tvTipPercentLabel.text = "$INITIAL_TIP_PERCENT"

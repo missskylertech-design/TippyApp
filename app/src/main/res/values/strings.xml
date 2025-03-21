@@ -1,3 +1,12 @@
 <resources>
-    <string name="app_name">TippyApp</string>
+    <string name="app_name" translatable="false">TippyApp</string>
+    <string name="base_label">Base</string>
+    <string name="Pourcentage" translatable="false">%d%%</string>
+    <string name="poor">Poor</string>
+    <string name="acceptable">Acceptable</string>
+    <string name="good">Good</string>
+    <string name="great">Great</string>
+    <string name="amazing">Amazing</string>
+
+    <string name="guest"> Guest (%d)</string>
 </resources>

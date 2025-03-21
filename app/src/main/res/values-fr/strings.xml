@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base_label">Montant</string>
+    <string name="poor">Null</string>
+    <string name="acceptable">Bien</string>
+    <string name="good">Super</string>
+    <string name="great">Bravo</string>
+    <string name="amazing">Incroyable</string>
+    <string name="guest">Invités (%d)</string>
+</resources>

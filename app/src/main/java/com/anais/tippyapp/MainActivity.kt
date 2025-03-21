@@ -39,19 +39,18 @@ class MainActivity : AppCompatActivity() {
         tvTipDescription = findViewById(R.id.tvTipDescription)
 
         binding.seekBarTip.progress = INITIAL_TIP_PERCENT
-        binding.tvTipPercentLabel.text = "$INITIAL_TIP_PERCENT"
+        binding.tvTipPercentLabel.text = getString(R.string.Pourcentage, INITIAL_TIP_PERCENT)
+
 
         updateTipDescription(INITIAL_TIP_PERCENT)
 
         binding.seekBarTip.setOnSeekBarChangeListener(object: OnSeekBarChangeListener{
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 Log.i(TAG,"onProgressChanged: $progress")
-                binding.tvTipPercentLabel.text = "$progress%"
+                binding.tvTipPercentLabel.text = getString(R.string.Pourcentage, progress)
                 computeTipAndTotal()
                 updateTipDescription(progress)
             }
-
-
 
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
 
@@ -67,6 +66,20 @@ class MainActivity : AppCompatActivity() {
                 computeTipAndTotal()
             }
         })
+
+        //NEW
+        binding.tvGuestDescription.setOnSeekBarChangeListener(object: OnSeekBarChangeListener{
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                Log.i(TAG,"onProgressChanged: $progress")
+                binding.tvGuestLabel.text = getString(R.string.guest, progress+1)
+                computeTipAndTotal()
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -78,28 +91,38 @@ class MainActivity : AppCompatActivity() {
         if (binding.etBaseAmount.text.isEmpty()){
             binding.tvTipAmount.text = ""
             binding.tvTotalAmount.text= ""
+            //NEW
+            binding.tvMontantPerGuest.text= ""
             return
         }
         //on veut obtenir la valeur de etBaseamount et seekBarTip
         var seekBar = binding.seekBarTip.progress
         var etBaseAmount = binding.etBaseAmount.text.toString().toDouble()
+        //NEW
+        var guest = binding.tvGuestDescription.progress+1
 
         //Calculer le pourboire et le total
         val tip = etBaseAmount * seekBar / 100
-
         var total = etBaseAmount + tip
+
+        //NEW
+        var invite = total / guest
+
         //Mettre à jour le UI(tvTipAmount et tvTotalAmount)
         binding.tvTipAmount.text = "%.2f".format(tip)
         binding.tvTotalAmount.text= "%.2f".format(total)
+
+        //NEW
+        binding.tvMontantPerGuest.text = "%.2f".format(invite)
     }
 
     private fun updateTipDescription(tipPercent: Int){
         val tipDescription = when (tipPercent){
-            in 0..9 ->"Poor"
-            in 10..4->"Acceptable"
-            in 15..19->"Good"
-            in 20..24->"Great"
-            else ->"Amazing"
+            in 0..9 -> getString(R.string.poor)
+            in 10..4-> getString(R.string.acceptable)
+            in 15..19-> getString(R.string.good)
+            in 20..24-> getString(R.string.great)
+            else -> getString(R.string.amazing)
         }
         tvTipDescription.text = tipDescription
 //        //Mise à jour de la couleur en fonction du pourcentage affiché(tipPercent)
